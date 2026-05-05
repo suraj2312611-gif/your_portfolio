@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOUR NAME — Portfolio</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    rel="stylesheet" />
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.7/build/spline-viewer.js"></script>
+  <style>
+    :root {
+      --white: #f0ede8;
+      --muted: #888880;
+      --accent: #d4ff5c;
+      --dark: #07070e;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      cursor: none;
+    }
+
+    /* ─── CUSTOM CURSOR ─── */
+    .cursor {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    }
+
+    .cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(212, 255, 92, 0.5);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease-out, width 0.3s, height 0.3s;
+    }
+
+    /* ─── ANIMATED BG ─── */
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      filter: blur(70px) saturate(160%);
+      overflow: hidden;
+    }
+
+    .b {
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .b1 {
+      width: 60vw;
+      height: 60vw;
+      background: #7c3aed;
+      top: -15%;
+      left: -10%;
+      animation: f1 16s ease-in-out infinite alternate;
+    }
+
+    .b2 {
+      width: 55vw;
+      height: 55vw;
+      background: #1d4ed8;
+      top: -10%;
+      right: -10%;
+      animation: f2 20s ease-in-out infinite alternate;
+    }
+
+    .b3 {
+      width: 50vw;
+      height: 50vw;
+      background: #be185d;
+      bottom: -10%;
+      left: -5%;
+      animation: f3 13s ease-in-out infinite alternate;
+    }
+
+    .b4 {
+      width: 52vw;
+      height: 52vw;
+      background: #0e7490;
+      bottom: -10%;
+      right: -10%;
+      animation: f4 18s ease-in-out infinite alternate;
+    }
+
+    .b5 {
+      width: 44vw;
+      height: 44vw;
+      background: #065f46;
+      top: 35%;
+      left: 28%;
+      animation: f5 22s ease-in-out infinite alternate;
+    }
+
+    .b6 {
+      width: 38vw;
+      height: 38vw;
+      background: #92400e;
+      top: 15%;
+      right: 22%;
+      animation: f6 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes f1 {
+      100% {
+        transform: translate(28vw, 22vh);
+      }
+    }
+
+    @keyframes f2 {
+      100% {
+        transform: translate(-25vw, 20vh);
+      }
+    }
+
+    @keyframes f3 {
+      100% {
+        transform: translate(22vw, -25vh);
+      }
+    }
+
+    @keyframes f4 {
+      100% {
+        transform: translate(-20vw, -22vh);
+      }
+    }
+
+    @keyframes f5 {
+      100% {
+        transform: translate(-16vw, 18vh);
+      }
+    }
+
+    @keyframes f6 {
+      100% {
+        transform: translate(12vw, 22vh);
+      }
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: rgba(7, 7, 14, 0.45);
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 48px;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 4px;
+      color: var(--white);
+      text-decoration: none;
+      position: relative;
+      z-index: 201;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero .fade-in {
+      position: relative;
+      z-index: 20;
+    }
+
+    .hero-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(100px, 18vw, 240px);
+      line-height: 0.88;
+      letter-spacing: -4px;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(240, 237, 232, 0.25);
+      user-select: none;
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 13vw, 160px);
+      line-height: 0.9;
+      letter-spacing: -2px;
+      margin-bottom: 28px;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn-main {
+      background: var(--accent);
+      color: #000;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.3s, transform 0.2s;
+    }
+
+    .btn-main:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.3s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--white);
+    }
+
+    .btn-ghost span {
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+      transition: width 0.3s;
+    }
+
+    .btn-ghost:hover span {
+      width: 52px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      right: 48px;
+      bottom: 80px;
+      writing-mode: vertical-rl;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 60px;
+      background: var(--muted);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+
+      0%,
+      100% {
+        transform: scaleY(0);
+        transform-origin: top;
+      }
+
+      50% {
+        transform: scaleY(1);
+        transform-origin: top;
+      }
+    }
+
+    /* ─── HERO CENTER GRAPHIC ─── */
+    .hero-center-graphic {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 480px;
+      height: 640px;
+      z-index: 0;
+      pointer-events: auto;
+      opacity: 0;
+      animation: centerFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+    }
+
+    @keyframes centerFade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -45%);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    .hero-globe-wrap {
+      position: absolute;
+      inset: 0;
+      animation: floatCard 8s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    @keyframes floatCard {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-16px);
+      }
+    }
+
+    .robot-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, rgba(20, 20, 25, 0.6) 0%, rgba(5, 5, 10, 0.8) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 40px;
+      box-shadow:
+        0 40px 80px rgba(0, 0, 0, 0.8),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        inset 0 0 40px rgba(212, 255, 92, 0.05);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .robot-box::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: -20%;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .spline-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 40px;
+    }
+
+    spline-viewer {
+      width: 100%;
+      height: calc(100% + 140px);
+      display: block;
+      transform: translateY(-70px);
+    }
+
+    /* ─── ABOUT SECTION ─── */
+    .section {
+      padding: 120px 48px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 60px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 7vw, 96px);
+      line-height: 0.92;
+      letter-spacing: -1px;
+    }
+
+    .about-heading em {
+      font-style: italic;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.5em;
+      font-weight: 300;
+      color: var(--muted);
+      display: block;
+      margin-top: 12px;
+      letter-spacing: 0px;
+    }
+
+    .about-body {
+      padding-top: 16px;
+    }
+
+    .about-body p {
+      font-size: 17px;
+      line-height: 1.75;
+      color: rgba(240, 237, 232, 0.7);
+      margin-bottom: 24px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 36px;
+    }
+
+    .skill-tag {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border: 1px solid rgba(240, 237, 232, 0.2);
+      border-radius: 100px;
+      color: var(--muted);
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* ══════════════════════════════════════════════
+       FULLSCREEN STACKED WORK SECTION
+       Page scroll drives each project sliding up
+    ══════════════════════════════════════════════ */
+
+    /* Work section label area */
+    .work-label-area {
+      padding: 120px 48px 60px;
+    }
+
+    /* Outer wrapper — JS sets total height = 100vh × N projects */
+    .projects-wrapper {
+      position: relative;
+    }
+
+    /* Each slot is sticky so it stays on screen while
+       page scrolls through its allocated scroll range   */
+    .project-slot {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* The visible card — starts translated off-screen (below),
+       JS drives it upward as the user scrolls               */
+    .project-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      will-change: transform;
+    }
+
+    /* First card starts fully visible */
+    .project-slot:first-child .project-card {
+      transform: translateY(0);
+    }
+
+    /* All other cards start below the viewport */
+    .project-slot:not(:first-child) .project-card {
+      transform: translateY(100%);
+    }
+
+    /* ── Project backgrounds ── */
+    .pc-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .ps1 .pc-bg {
+      background: linear-gradient(145deg, #1e1b4b 0%, #3730a3 45%, #1e1b4b 100%);
+    }
+
+    .ps2 .pc-bg {
+      background: linear-gradient(145deg, #1c1917 0%, #92400e 45%, #1c1917 100%);
+    }
+
+    .ps3 .pc-bg {
+      background: linear-gradient(145deg, #0f172a 0%, #0e7490 45%, #0f172a 100%);
+    }
+
+    .ps4 .pc-bg {
+      background: linear-gradient(145deg, #1a0a1a 0%, #6b21a8 45%, #1a0a1a 100%);
+    }
+
+    .ps5 .pc-bg {
+      background: linear-gradient(145deg, #0a1a0a 0%, #166534 45%, #0a1a0a 100%);
+    }
+
+    .ps6 .pc-bg {
+      background: linear-gradient(145deg, #1a0f0a 0%, #9a3412 45%, #1a0f0a 100%);
+    }
+
+    /* Large ghost number — JS drives parallax */
+    .pc-num-big {
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(200px, 30vw, 400px);
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+      z-index: 1;
+      user-select: none;
+      will-change: transform;
+    }
+
+    /* ── Project counter top-right ── */
+    .pc-counter {
+      position: absolute;
+      top: 36px;
+      right: 60px;
+      z-index: 3;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 4px;
+      color: rgba(240, 237, 232, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pc-counter .cur {
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    /* ── Reveal line under title ── */
+    .pc-title-line {
+      display: block;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 16px var(--accent), 0 0 32px rgba(212, 255, 92, 0.3);
+      margin-top: 10px;
+      margin-bottom: 22px;
+      transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-card.revealed .pc-title-line {
+      width: 80px;
+    }
+
+    /* ── pc-title base ── */
+    .pc-title {
+      position: relative;
+    }
+
+    /* ── Staggered content reveal ── */
+    .pc-label,
+    .pc-title,
+    .pc-title-line,
+    .pc-meta {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pc-label {
+      transition-delay: 0.05s;
+    }
+
+    .pc-title {
+      transition-delay: 0.18s;
+    }
+
+    .pc-title-line {
+      transition-delay: 0.28s;
+    }
+
+    .pc-meta {
+      transition-delay: 0.38s;
+    }
+
+    .project-card.revealed .pc-label,
+    .project-card.revealed .pc-title,
+    .project-card.revealed .pc-title-line,
+    .project-card.revealed .pc-meta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Shimmer on pc-label ── */
+    .pc-label {
+      background: linear-gradient(90deg, var(--accent) 0%, #fff 50%, var(--accent) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 0% center;
+      }
+
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    /* ── pc-link enhanced hover ── */
+    .pc-link {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pc-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: translateX(-101%);
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      z-index: -1;
+      border-radius: 100px;
+    }
+
+    .pc-link:hover::before {
+      transform: translateX(0);
+    }
+
+    .pc-link:hover {
+      color: #000;
+      border-color: var(--accent);
+    }
+
+    /* ── Animated noise overlay per card ── */
+    .pc-noise {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      animation: noiseDrift 0.5s steps(2) infinite;
+      pointer-events: none;
+    }
+
+    @keyframes noiseDrift {
+      0% {
+        background-position: 0 0;
+      }
+
+      25% {
+        background-position: 40px -20px;
+      }
+
+      50% {
+        background-position: -30px 10px;
+      }
+
+      75% {
+        background-position: 20px 30px;
+      }
+
+      100% {
+        background-position: 0 0;
+      }
+    }
+
+    /* ── Card: JS drives translateY, CSS handles blur/scale entry ── */
+    .project-card {
+      transition: none;
+      filter: blur(0px);
+    }
+
+    .project-card.entering {
+      filter: blur(6px);
+    }
+
+    /* ── Skill tag pulse on hover ── */
+    .skill-tag {
+      transition: border-color 0.3s, color 0.3s, box-shadow 0.3s, transform 0.2s;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 14px rgba(212, 255, 92, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* ── Nav scroll blur + hide/show ── */
+    nav {
+      transition: background 0.4s, backdrop-filter 0.4s, transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    nav.scrolled {
+      background: rgba(7, 7, 14, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    nav.nav-hidden {
+      transform: translateY(-110%);
+    }
+
+    /* ── Btn-main glow pulse ── */
+    .btn-main {
+      box-shadow: 0 0 0 0 rgba(212, 255, 92, 0.4);
+      animation: btnPulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes btnPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(212, 255, 92, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 0 0 12px rgba(212, 255, 92, 0);
+      }
+    }
+
+    /* ── Work dots tooltip ── */
+    .wd {
+      position: relative;
+    }
+
+    .wd::after {
+      content: attr(data-label);
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(7, 7, 14, 0.85);
+      color: var(--white);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .wd:hover::after {
+      opacity: 1;
+    }
+
+    /* Content block */
+    .pc-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 0 60px 70px;
+    }
+
+    .pc-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .pc-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 10vw, 130px);
+      line-height: 0.88;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+      color: var(--white);
+    }
+
+    .pc-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .pc-tags {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(240, 237, 232, 0.5);
+    }
+
+    .pc-link {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid rgba(212, 255, 92, 0.35);
+      padding: 10px 24px;
+      border-radius: 100px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .pc-link:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    /* ── Side navigation dots ── */
+    .work-dots {
+      position: fixed;
+      top: 50%;
+      right: 28px;
+      transform: translateY(-50%);
+      z-index: 300;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .work-dots.visible {
+      display: flex;
+    }
+
+    .work-dots.faded-in {
+      opacity: 1;
+    }
+
+    .wd {
+      width: 4px;
+      height: 4px;
+      border-radius: 100px;
+      background: rgba(240, 237, 232, 0.25);
+      cursor: pointer;
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        background 0.35s,
+        box-shadow 0.35s;
+    }
+
+    .wd.active {
+      width: 4px;
+      height: 28px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(212, 255, 92, 0.6), 0 0 24px rgba(212, 255, 92, 0.2);
+    }
+
+    .wd:hover:not(.active) {
+      background: rgba(240, 237, 232, 0.55);
+      box-shadow: 0 0 8px rgba(240, 237, 232, 0.2);
+    }
+
+    /* ── Bottom progress bar ── */
+    .work-progress {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--accent);
+      z-index: 300;
+      transition: width 0.08s linear;
+      display: none;
+      width: 0%;
+    }
+
+    .work-progress.visible {
+      display: block;
+    }
+
+    /* ─── CONTACT SECTION ─── */
+    .contact-section {
+      padding: 120px 48px 160px;
+      text-align: center;
+      position: relative;
+    }
+
+    .contact-big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(60px, 12vw, 140px);
+      line-height: 0.9;
+      letter-spacing: -2px;
+      margin-bottom: 40px;
+    }
+
+    .contact-big span {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(212, 255, 92, 0.6);
+    }
+
+    .contact-sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 48px;
+    }
+
+    .contact-email {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(24px, 4vw, 48px);
+      letter-spacing: 2px;
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212, 255, 92, 0.4);
+      padding-bottom: 4px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .contact-email:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 36px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    footer p {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .social-links a {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .social-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ─── PAGE LOAD ANIMATION ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .fade-in:nth-child(1) {
+      animation-delay: 0.2s;
+    }
+
+    .fade-in:nth-child(2) {
+      animation-delay: 0.4s;
+    }
+
+    .fade-in:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+
+    .fade-in:nth-child(4) {
+      animation-delay: 0.8s;
+    }
+
+    .fade-in:nth-child(5) {
+      animation-delay: 1.0s;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      z-index: 201;
+      position: relative;
+    }
+
+    .menu-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @media (max-width: 768px) {
+
+      .cursor,
+      .cursor-ring {
+        display: none !important;
+      }
+
+      body {
+        cursor: auto;
+      }
+
+      .nav-logo {
+        font-size: 26px;
+      }
+
+      nav {
+        padding: 24px 24px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .menu-toggle.active span:nth-child(1) {
+        transform: translateY(4px) rotate(45deg);
+      }
+
+      .menu-toggle.active span:nth-child(2) {
+        transform: translateY(-4px) rotate(-45deg);
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        background: rgba(7, 7, 14, 0.98);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        transform: translateY(-100%);
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 200;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .nav-links a {
+        font-size: 32px;
+        letter-spacing: 4px;
+      }
+
+      .hero {
+        padding: 120px 24px 40px;
+        justify-content: center;
+      }
+
+      .hero-year {
+        font-size: clamp(80px, 30vw, 150px);
+        opacity: 0.15;
+        right: -8%;
+        top: 35%;
+      }
+
+      .hero-name {
+        font-size: clamp(60px, 18vw, 120px);
+        margin-bottom: 24px;
+        line-height: 0.85;
+      }
+
+      .hero-desc {
+        font-size: 16px;
+        margin-bottom: 40px;
+        line-height: 1.6;
+      }
+
+      .hero-btns {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        width: 100%;
+      }
+
+      .hero-center-graphic {
+        display: none !important;
+      }
+
+      .btn-main,
+      .btn-ghost {
+        text-align: center;
+        justify-content: center;
+        padding: 18px 24px;
+        font-size: 13px;
+        width: 100%;
+      }
+
+      .section {
+        padding: 80px 24px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .about-heading {
+        font-size: clamp(40px, 11vw, 64px);
+      }
+
+      .work-label-area {
+        padding: 80px 24px 40px;
+      }
+
+      .pc-counter {
+        top: 24px;
+        right: 24px;
+      }
+
+      .pc-num-big {
+        font-size: clamp(120px, 35vw, 200px);
+        right: -15px;
+        opacity: 0.5;
+      }
+
+      .pc-content {
+        padding: 0 40px 40px 24px;
+      }
+
+      .pc-title {
+        font-size: clamp(48px, 13vw, 80px);
+      }
+
+      .work-dots {
+        right: 8px;
+      }
+
+      .contact-section {
+        padding: 80px 24px 100px;
+      }
+
+      .contact-big {
+        font-size: clamp(48px, 12vw, 80px);
+      }
+
+      .contact-email {
+        font-size: clamp(20px, 6vw, 32px);
+      }
+
+      footer {
+        padding: 28px 24px;
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .scroll-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cur"></div>
+  <div class="cursor-ring" id="ring"></div>
+
+  <!-- ANIMATED BG -->
+  <div class="bg">
+    <div class="b b1"></div>
+    <div class="b b2"></div>
+    <div class="b b3"></div>
+    <div class="b b4"></div>
+    <div class="b b5"></div>
+    <div class="b b6"></div>
+  </div>
+  <div class="overlay"></div>
+
+  <!-- Side dots & progress bar -->
+  <div class="work-dots" id="workDots"></div>
+  <div class="work-progress" id="workProgress"></div>
+
+  <!-- PAGE -->
+  <div class="page">
+
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="nav-logo">YourName</a>
+      <div class="menu-toggle" id="mobile-menu">
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-year">2026</div>
+
+      <!-- HERO CENTERPIECE -->
+      <div class="hero-center-graphic">
+        <div class="hero-globe-wrap" id="heroGlobeWrap">
+          <div class="robot-box">
+            <div class="spline-container">
+              <spline-viewer url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" events-target="global"
+                background="transparent"></spline-viewer>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-in">
+        <p class="hero-tag">Available for freelance</p>
+      </div>
+      <div class="fade-in">
+        <h1 class="hero-name">Your<br>Name<br>Here</h1>
+      </div>
+      <div class="fade-in">
+        <p class="hero-desc">Full Stack Developer & UI Designer crafting immersive digital experiences with precision
+          and intent.</p>
+      </div>
+      <div class="fade-in hero-btns">
+        <a href="#work" class="btn-main">View Work</a>
+        <a href="#contact" class="btn-ghost"><span></span>Get in Touch</a>
+      </div>
+      <div class="scroll-hint">Scroll</div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <p class="section-label">About</p>
+      <div class="about-grid">
+        <div>
+          <h2 class="about-heading">
+            Crafting<br>Digital<br>Worlds
+            <em>Based in Your City</em>
+          </h2>
+        </div>
+        <div class="about-body">
+          <p>I'm a developer and designer who bridges the gap between technology and art. Every project is a chance to
+            push boundaries, challenge conventions, and create something that resonates.</p>
+          <p>With 3+ years of experience building web applications, I bring ideas to life with clean code and thoughtful
+            design.</p>
+          <div class="skills-list">
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Three.js</span>
+            <span class="skill-tag">UI/UX</span>
+            <span class="skill-tag">GSAP</span>
+            <span class="skill-tag">Python</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- WORK — FULLSCREEN STACKED SCROLL -->
+    <section id="work">
+      <div class="work-label-area">
+        <p class="section-label">Selected Work</p>
+      </div>
+
+      <div class="projects-wrapper" id="projectsWrapper">
+
+        <!-- PROJECT 01 -->
+        <div class="project-slot ps1" style="z-index:10;" data-index="0">
+          <div class="project-card revealed">
+            <div class="pc-bg"></div>
+            <div class="pc-noise"></div>
+            <div class="pc-num-big" data-parallax>01</div>
+            <div class="pc-counter"><span class="cur">01</span>&nbsp;/ 06</div>
+            <div class="pc-content">
+              <span class="pc-label">01 — 2024</span>
+              <h2 class="pc-title">Project<br>Alpha</h2>
+              <span class="pc-title-line"></span>
+              <div class="pc-meta">
+                <span class="pc-tags">Web App · React · Node.js</span>
+                <a href="#" class="pc-link">View Project →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 02 -->
+        <div class="project-slot ps2" style="z-index:11;" data-index="1">
+          <div class="project-card">
+            <div class="pc-bg"></div>
+            <div class="pc-noise"></div>
+            <div class="pc-num-big" data-parallax>02</div>
+            <div class="pc-counter"><span class="cur">02</span>&nbsp;/ 06</div>
+            <div class="pc-content">
+              <span class="pc-label">02 — 2024</span>
+              <h2 class="pc-title">Studio<br>Beta</h2>
+              <span class="pc-title-line"></span>
+              <div class="pc-meta">
+                <span class="pc-tags">Branding · UI Design</span>
+                <a href="#" class="pc-link">View Project →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 03 -->
+        <div class="project-slot ps3" style="z-index:12;" data-index="2">
+          <div class="project-card">
+            <div class="pc-bg"></div>
+            <div class="pc-noise"></div>
+            <div class="pc-num-big" data-parallax>03</div>
+            <div class="pc-counter"><span class="cur">03</span>&nbsp;/ 06</div>
+            <div class="pc-content">
+              <span class="pc-label">03 — 2023</span>
+              <h2 class="pc-title">Motion<br>X</h2>
+              <span class="pc-title-line"></span>
+              <div class="pc-meta">
+                <span class="pc-tags">3D · Three.js · WebGL</span>
+                <a href="#" class="pc-link">View Project →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 04 -->
+        <div class="project-slot ps4" style="z-index:13;" data-index="3">
+          <div class="project-card">
+            <div class="pc-bg"></div>
+            <div class="pc-noise"></div>
+            <div class="pc-num-big" data-parallax>04</div>
+            <div class="pc-counter"><span class="cur">04</span>&nbsp;/ 06</div>
+            <div class="pc-content">
+              <span class="pc-label">04 — 2023</span>
+              <h2 class="pc-title">Ecom<br>Flow</h2>
+              <span class="pc-title-line"></span>
+              <div class="pc-meta">
+                <span class="pc-tags">E-Commerce · Full Stack</span>
+                <a href="#" class="pc-link">View Project →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 05 -->
+        <div class="project-slot ps5" style="z-index:14;" data-index="4">
+          <div class="project-card">
+            <div class="pc-bg"></div>
+            <div class="pc-noise"></div>
+            <div class="pc-num-big" data-parallax>05</div>
+            <div class="pc-counter"><span class="cur">05</span>&nbsp;/ 06</div>
+            <div class="pc-content">
+              <span class="pc-label">05 — 2024</span>
+              <h2 class="pc-title">Data<br>Pulse</h2>
+              <span class="pc-title-line"></span>
+              <div class="pc-meta">
+                <span class="pc-tags">Dashboard · Python · D3.js</span>
+                <a href="#" class="pc-link">View Project →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 06 -->
+        <div class="project-slot ps6" style="z-index:15;" data-index="5">
+          <div class="project-card">
+            <div class="pc-bg"></div>
+            <div class="pc-noise"></div>
+            <div class="pc-num-big" data-parallax>06</div>
+            <div class="pc-counter"><span class="cur">06</span>&nbsp;/ 06</div>
+            <div class="pc-content">
+              <span class="pc-label">06 — 2025</span>
+              <h2 class="pc-title">Nova<br>AI</h2>
+              <span class="pc-title-line"></span>
+              <div class="pc-meta">
+                <span class="pc-tags">AI · Machine Learning · SaaS</span>
+                <a href="#" class="pc-link">View Project →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <p class="section-label" style="justify-content:center;">Contact</p>
+      <h2 class="contact-big">Let's<br><span>Create</span><br>Together</h2>
+      <p class="contact-sub">Open to new projects and collaborations</p>
+      <a href="mailto:hello@yourname.com" class="contact-email">hello@yourname.com</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2024 YourName. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // ── Mobile Menu ──
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinksList = document.querySelector('.nav-links');
+    const navItemsList = document.querySelectorAll('.nav-links li a');
+
+    if (mobileMenu) {
+      mobileMenu.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+        navLinksList.classList.toggle('active');
+      });
+
+      navItemsList.forEach(item => {
+        item.addEventListener('click', () => {
+          mobileMenu.classList.remove('active');
+          navLinksList.classList.remove('active');
+        });
+      });
+    }
+
+    // ── Custom cursor ──
+    const cur = document.getElementById('cur');
+    const ring = document.getElementById('ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cur.style.left = mx + 'px';
+      cur.style.top = my + 'px';
+    });
+
+    (function animRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animRing);
+    })();
+
+    document.querySelectorAll('a, button, .skill-tag').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cur.style.width = '20px'; cur.style.height = '20px';
+        ring.style.width = '60px'; ring.style.height = '60px';
+      });
+      el.addEventListener('mouseleave', () => {
+        cur.style.width = '10px'; cur.style.height = '10px';
+        ring.style.width = '36px'; ring.style.height = '36px';
+      });
+    });
+
+    // ── Fullscreen stacked scroll ──
+    const wrapper = document.getElementById('projectsWrapper');
+    const slots = Array.from(wrapper.querySelectorAll('.project-slot'));
+    const cards = slots.map(s => s.querySelector('.project-card'));
+    const dotsEl = document.getElementById('workDots');
+    const progressEl = document.getElementById('workProgress');
+    const N = slots.length;
+
+    // Use stable layout dimensions on resize instead of constantly updating styles
+    window.addEventListener('resize', () => { onScroll(); });
+
+    // Project titles for dot tooltips
+    const projNames = ['Alpha', 'Beta', 'Motion X', 'Ecom Flow', 'Data Pulse', 'Nova AI'];
+
+    // Build side dots
+    for (let i = 0; i < N; i++) {
+      const d = document.createElement('div');
+      d.className = 'wd' + (i === 0 ? ' active' : '');
+      d.setAttribute('data-label', projNames[i] || (i + 1));
+      d.addEventListener('click', () => {
+        const top = wrapper.getBoundingClientRect().top + window.scrollY + i * window.innerHeight;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+      dotsEl.appendChild(d);
+    }
+    const dots = Array.from(dotsEl.querySelectorAll('.wd'));
+
+    // Nav scroll blur + hide on scroll down / show on scroll up
+    const navEl = document.querySelector('nav');
+    let lastScrollY = window.scrollY;
+    let navHideTimer = null;
+
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+
+      // Scrolled class for blur effect
+      navEl.classList.toggle('scrolled', currentScrollY > 40);
+
+      // Hide/show logic
+      if (currentScrollY <= 60) {
+        // Near top — always show nav
+        navEl.classList.remove('nav-hidden');
+      } else if (currentScrollY > lastScrollY + 4) {
+        // Scrolling DOWN — hide nav
+        navEl.classList.add('nav-hidden');
+      } else if (currentScrollY < lastScrollY - 4) {
+        // Scrolling UP — show nav
+        navEl.classList.remove('nav-hidden');
+      }
+
+      lastScrollY = currentScrollY;
+    }, { passive: true });
+
+    // Magnetic effect on btn-main
+    document.querySelectorAll('.btn-main').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        btn.style.transform = `translate(${dx * 0.2}px,${dy * 0.25}px) translateY(-2px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+
+    function updateDots(idx) {
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+
+    // Core scroll handler — parallax ghost num, blur-on-entry, stagger reveal
+    const numBigs = Array.from(wrapper.querySelectorAll('.pc-num-big[data-parallax]'));
+    let revealedSet = new Set([0]); // card 0 starts revealed
+
+    function onScroll() {
+      const wrapperTop = wrapper.getBoundingClientRect().top + window.scrollY;
+      const scrolled = window.scrollY - wrapperTop;
+      const vh = slots[0].offsetHeight || window.innerHeight;
+      const inSection = scrolled >= 0 && scrolled < vh * N;
+
+      dotsEl.classList.toggle('visible', inSection);
+      progressEl.classList.toggle('visible', inSection);
+      // Fade-in dots with small delay
+      if (inSection) requestAnimationFrame(() => dotsEl.classList.add('faded-in'));
+      else dotsEl.classList.remove('faded-in');
+
+      if (!inSection) {
+        if (scrolled < 0) {
+          cards.forEach((c, i) => {
+            c.style.transform = i === 0 ? 'translateY(0)' : 'translateY(100%)';
+            if (i !== 0) { c.classList.remove('revealed'); revealedSet.delete(i); }
+          });
+        }
+        return;
+      }
+
+      const activeIdx = Math.min(Math.floor(scrolled / vh), N - 1);
+      updateDots(activeIdx);
+      progressEl.style.width = Math.min((scrolled / (vh * (N - 1))) * 100, 100) + '%';
+
+      cards.forEach((card, i) => {
+        if (i === 0) {
+          card.style.transform = 'translateY(0)';
+          return;
+        }
+
+        const raw = (scrolled - (i - 1) * vh) / vh;
+        const progress = Math.min(Math.max(raw, 0), 1);
+
+        // Quint ease-out for snappier entry
+        const eased = 1 - Math.pow(1 - progress, 5);
+        const ty = (1 - eased) * 100;
+        card.style.transform = `translateY(${ty}%)`;
+
+        // Blur: heavy near start, clear by 30% progress
+        const blurAmount = Math.max(0, (1 - progress / 0.3) * 10);
+        card.style.filter = `blur(${blurAmount.toFixed(1)}px)`;
+
+        // Stagger reveal: trigger when card is >60% settled
+        if (progress > 0.6 && !revealedSet.has(i)) {
+          revealedSet.add(i);
+          card.classList.add('revealed');
+        } else if (progress < 0.2 && revealedSet.has(i)) {
+          revealedSet.delete(i);
+          card.classList.remove('revealed');
+        }
+      });
+
+      // Ghost number parallax drift (scroll-speed based)
+      slots.forEach((slot, i) => {
+        const numEl = slot.querySelector('.pc-num-big[data-parallax]');
+        if (!numEl) return;
+        const localScroll = scrolled - i * vh;
+        const drift = localScroll * 0.06;
+        numEl.style.transform = `translateY(calc(-50% + ${drift}px)) translateX(${-Math.abs(drift) * 0.15}px)`;
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll(); // initialise on load
+
+    // ── General scroll reveal (about / contact) ──
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.section-label, .about-grid, .contact-big, .contact-sub, .contact-email').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(40px)';
+      el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+
+</html>
