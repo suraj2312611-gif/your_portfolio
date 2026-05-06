@@ -8,7 +8,6 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
     rel="stylesheet" />
-  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.7/build/spline-viewer.js"></script>
   <style>
     :root {
       --white: #f0ede8;
@@ -232,11 +231,6 @@
       overflow: hidden;
     }
 
-    .hero .fade-in {
-      position: relative;
-      z-index: 20;
-    }
-
     .hero-year {
       font-family: 'Bebas Neue', sans-serif;
       font-size: clamp(100px, 18vw, 240px);
@@ -361,100 +355,6 @@
         transform: scaleY(1);
         transform-origin: top;
       }
-    }
-
-    /* ─── HERO CENTER GRAPHIC ─── */
-    .hero-center-graphic {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 480px;
-      height: 640px;
-      z-index: 0;
-      pointer-events: auto;
-      opacity: 0;
-      animation: centerFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
-    }
-
-    @keyframes centerFade {
-      from {
-        opacity: 0;
-        transform: translate(-50%, -45%);
-      }
-
-      to {
-        opacity: 1;
-        transform: translate(-50%, -50%);
-      }
-    }
-
-    .hero-globe-wrap {
-      position: absolute;
-      inset: 0;
-      animation: floatCard 8s ease-in-out infinite;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: auto;
-    }
-
-    @keyframes floatCard {
-
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-16px);
-      }
-    }
-
-    .robot-box {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(145deg, rgba(20, 20, 25, 0.6) 0%, rgba(5, 5, 10, 0.8) 100%);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 40px;
-      box-shadow:
-        0 40px 80px rgba(0, 0, 0, 0.8),
-        inset 0 1px 1px rgba(255, 255, 255, 0.2),
-        inset 0 0 40px rgba(212, 255, 92, 0.05);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .robot-box::before {
-      content: '';
-      position: absolute;
-      top: -30%;
-      left: -20%;
-      width: 150%;
-      height: 150%;
-      background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .spline-container {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      border-radius: 40px;
-    }
-
-    spline-viewer {
-      width: 100%;
-      height: calc(100% + 140px);
-      display: block;
-      transform: translateY(-70px);
     }
 
     /* ─── ABOUT SECTION ─── */
@@ -735,8 +635,18 @@
 
     /* ── pc-link enhanced hover ── */
     .pc-link {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid rgba(212, 255, 92, 0.35);
+      padding: 10px 24px;
+      border-radius: 100px;
       position: relative;
       overflow: hidden;
+      transition: color 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                  border-color 0.3s ease;
     }
 
     .pc-link::before {
@@ -746,8 +656,13 @@
       background: var(--accent);
       transform: translateX(-101%);
       transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-      z-index: -1;
       border-radius: 100px;
+    }
+
+    .pc-link span,
+    .pc-link::after {
+      position: relative;
+      z-index: 1;
     }
 
     .pc-link:hover::before {
@@ -916,22 +831,7 @@
       color: rgba(240, 237, 232, 0.5);
     }
 
-    .pc-link {
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-decoration: none;
-      border: 1px solid rgba(212, 255, 92, 0.35);
-      padding: 10px 24px;
-      border-radius: 100px;
-      transition: background 0.3s, color 0.3s;
-    }
 
-    .pc-link:hover {
-      background: var(--accent);
-      color: #000;
-    }
 
     /* ── Side navigation dots ── */
     .work-dots {
@@ -1214,10 +1114,6 @@
         width: 100%;
       }
 
-      .hero-center-graphic {
-        display: none !important;
-      }
-
       .btn-main,
       .btn-ghost {
         text-align: center;
@@ -1334,19 +1230,6 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-year">2026</div>
-
-      <!-- HERO CENTERPIECE -->
-      <div class="hero-center-graphic">
-        <div class="hero-globe-wrap" id="heroGlobeWrap">
-          <div class="robot-box">
-            <div class="spline-container">
-              <spline-viewer url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" events-target="global"
-                background="transparent"></spline-viewer>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="fade-in">
         <p class="hero-tag">Available for freelance</p>
       </div>
@@ -1416,7 +1299,7 @@
               <span class="pc-title-line"></span>
               <div class="pc-meta">
                 <span class="pc-tags">Web App · React · Node.js</span>
-                <a href="#" class="pc-link">View Project →</a>
+                <a href="#" class="pc-link"><span>View Project →</span></a>
               </div>
             </div>
           </div>
@@ -1435,7 +1318,7 @@
               <span class="pc-title-line"></span>
               <div class="pc-meta">
                 <span class="pc-tags">Branding · UI Design</span>
-                <a href="#" class="pc-link">View Project →</a>
+                <a href="#" class="pc-link"><span>View Project →</span></a>
               </div>
             </div>
           </div>
@@ -1454,7 +1337,7 @@
               <span class="pc-title-line"></span>
               <div class="pc-meta">
                 <span class="pc-tags">3D · Three.js · WebGL</span>
-                <a href="#" class="pc-link">View Project →</a>
+                <a href="#" class="pc-link"><span>View Project →</span></a>
               </div>
             </div>
           </div>
@@ -1473,7 +1356,7 @@
               <span class="pc-title-line"></span>
               <div class="pc-meta">
                 <span class="pc-tags">E-Commerce · Full Stack</span>
-                <a href="#" class="pc-link">View Project →</a>
+                <a href="#" class="pc-link"><span>View Project →</span></a>
               </div>
             </div>
           </div>
@@ -1492,7 +1375,7 @@
               <span class="pc-title-line"></span>
               <div class="pc-meta">
                 <span class="pc-tags">Dashboard · Python · D3.js</span>
-                <a href="#" class="pc-link">View Project →</a>
+                <a href="#" class="pc-link"><span>View Project →</span></a>
               </div>
             </div>
           </div>
@@ -1511,7 +1394,7 @@
               <span class="pc-title-line"></span>
               <div class="pc-meta">
                 <span class="pc-tags">AI · Machine Learning · SaaS</span>
-                <a href="#" class="pc-link">View Project →</a>
+                <a href="#" class="pc-link"><span>View Project →</span></a>
               </div>
             </div>
           </div>
